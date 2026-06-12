@@ -1,0 +1,37 @@
+#!/bin/bash
+
+cevir() {
+    case "$1" in
+        0) echo "---" ;;
+        1) echo "--x" ;;
+        2) echo "-w-" ;;
+        3) echo "-wx" ;;
+        4) echo "r--" ;;
+        5) echo "r-x" ;;
+        6) echo "rw-" ;;
+        7) echo "rwx" ;;
+    esac
+}
+
+yol="."
+izin=""
+
+if [ "$1" = "-p" ]; then
+    izin="$2"
+elif [ "$2" = "-p" ]; then
+    yol="$1"
+    izin="$3"
+elif [ -n "$1" ]; then
+    yol="$1"
+fi
+
+if [ -z "$izin" ]; then
+    ls -la "$yol"
+else
+    sahip="${izin:0:1}"
+    grup="${izin:1:1}"
+    diger="${izin:2:1}"
+
+    izinYazi="$(cevir "$sahip")$(cevir "$grup")$(cevir "$diger")"
+    ls -la "$yol" | grep "^.${izinYazi}"
+fi
